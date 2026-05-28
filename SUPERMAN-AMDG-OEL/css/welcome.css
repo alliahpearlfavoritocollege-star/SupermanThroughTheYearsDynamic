@@ -1,0 +1,359 @@
+@font-face {
+  font-family: "Ultimatum";
+  src: url("../fonts/cc-ultimatum-bold.otf") format("opentype");
+  font-weight: bold;
+  font-style: normal;
+}
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --red: #8b0000;
+  --blue: #0060aa;
+  --yellow: #ffed10;
+  --dark: #0a0a0a;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Roboto", sans-serif;
+  color: #fff;
+  overflow-x: hidden;
+  background: #0b0b14;
+}
+
+/* ══════════════════════════════════════════
+   FIXED BACKGROUND — stays behind everything
+   scrolls = only content moves, bg stays put
+══════════════════════════════════════════ */
+.hero-bg {
+  position: fixed;
+  inset: 0;
+  background: url("../images/hero-bg.jpg") center center / cover no-repeat;
+  background-color: #050510;
+  z-index: 0;
+  transform-origin: center center;
+  will-change: filter, transform;
+}
+
+/* ══════════════════════════════
+   SECTION 1: Hero
+══════════════════════════════ */
+#hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 20px;
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* top badge */
+.top-badge {
+  display: inline-block;
+  border: 1px solid rgba(226, 0, 37, 0.55);
+  border-radius: 999px;
+  padding: 6px 22px;
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.65);
+  margin-bottom: 32px;
+  opacity: 0;
+  animation: fadeInDown 1s ease 0.3s forwards;
+}
+
+/* main title */
+.hero-title {
+  font-family: "Ultimatum", "Playfair Display", serif;
+  line-height: 0.95;
+  opacity: 0;
+  animation: fadeInUp 1s ease 0.6s forwards;
+}
+
+.hero-title .t1 {
+  display: block;
+  font-size: clamp(64px, 14vw, 140px);
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: -0.01em;
+  text-shadow:
+    0 0 40px rgba(255, 255, 255, 0.25),
+    0 4px 20px rgba(0, 0, 0, 0.9),
+    0 8px 40px rgba(0, 0, 0, 0.7);
+}
+
+.hero-title .t2 {
+  display: block;
+  font-size: clamp(52px, 11vw, 116px);
+  font-weight: 700;
+  color: var(--red);
+  letter-spacing: -0.01em;
+  text-shadow:
+    0 0 30px rgba(139, 0, 0, 0.6),
+    0 0 60px rgba(139, 0, 0, 0.3),
+    0 4px 20px rgba(0, 0, 0, 0.9);
+}
+
+/* subtitle */
+.hero-sub {
+  max-width: 600px;
+  font-size: clamp(13px, 2vw, 16px);
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.55);
+  line-height: 1.8;
+  margin-top: 28px;
+  opacity: 0;
+  animation: fadeInUp 1s ease 1s forwards;
+}
+
+/* scroll hint */
+.scroll-hint {
+  position: fixed;
+  bottom: 36px;
+  left: 0;
+  right: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  opacity: 0;
+  animation: scrollHintFade 1s ease 1.6s forwards;
+  z-index: 3;
+  cursor: pointer;
+  transition:
+    opacity 0.5s ease,
+    visibility 0.5s ease;
+}
+
+.scroll-hint span {
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.scroll-arrow {
+  color: var(--red);
+  font-size: 20px;
+  animation: bounceDown 1.5s ease-in-out infinite;
+}
+
+@keyframes bounceDown {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(7px);
+  }
+}
+
+@keyframes scrollHintFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ══════════════════════════════
+   SECTION 2: Login card
+   Sits on top of the blurred bg
+══════════════════════════════ */
+#login-section {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  z-index: 1;
+}
+
+.login-card {
+  position: relative;
+  z-index: 2;
+  background: rgba(16, 16, 26, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 20px;
+  padding: 52px 48px;
+  width: 100%;
+  max-width: 520px;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(40px);
+  transition:
+    opacity 0.9s ease,
+    transform 0.9s ease;
+  backdrop-filter: blur(4px);
+}
+
+.login-card.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.card-shield {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 28px;
+}
+
+.card-title {
+  font-family: "Ultimatum", "Playfair Display", serif;
+  font-size: 32px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.02em;
+  margin-bottom: 12px;
+}
+
+.card-subtitle {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.42);
+  line-height: 1.75;
+  margin-bottom: 36px;
+}
+
+.btn-signin {
+  display: block;
+  width: 100%;
+  padding: 16px;
+  background: var(--red);
+  border: none;
+  border-radius: 10px;
+  font-family: "Roboto", sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  color: #fff;
+  cursor: pointer;
+  letter-spacing: 0.05em;
+  margin-bottom: 14px;
+  transition:
+    background 0.25s ease,
+    transform 0.15s ease;
+  text-decoration: none;
+  text-align: center;
+}
+
+.btn-signin:hover {
+  background: #c4001f;
+  transform: translateY(-2px);
+}
+
+.btn-register {
+  display: block;
+  width: 100%;
+  padding: 16px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 10px;
+  font-family: "Roboto", sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.65);
+  cursor: pointer;
+  letter-spacing: 0.05em;
+  transition:
+    border-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.15s ease;
+  text-decoration: none;
+  text-align: center;
+}
+
+.btn-register:hover {
+  border-color: rgba(255, 255, 255, 0.38);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.card-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.card-divider::before,
+.card-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.card-divider span {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.22);
+  letter-spacing: 0.1em;
+}
+
+/* ══════════════════════════════
+   Page transition overlay
+══════════════════════════════ */
+.transition-overlay {
+  position: fixed;
+  inset: 0;
+  background: #0a0a0a;
+  z-index: 999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+}
+
+.transition-overlay.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* ══════════════════════════════
+   Keyframes
+══════════════════════════════ */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

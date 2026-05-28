@@ -1,0 +1,298 @@
+@font-face {
+  font-family: 'Ultimatum';
+  src: url('../fonts/cc-ultimatum-bold.otf') format('opentype');
+  font-weight: bold;
+  font-style: normal;
+}
+
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --red: #8B0000;
+  --red-hover: #6a0000;
+  --yellow: #FFED10;
+  --blue: #0060AA;
+  --dark: #0a0a0a;
+}
+
+html, body {
+  width: 100%;
+  min-height: 100%;
+  font-family: 'Roboto', sans-serif;
+  color: #fff;
+  background: #0a0a0a;
+}
+
+/* ── Fixed blurred background ── */
+.login-bg {
+  position: fixed;
+  inset: 0;
+  background: url('../images/hero-bg.jpg') center center / cover no-repeat;
+  background-color: #050510;
+  filter: blur(14px) brightness(0.45);
+  transform: scale(1.05);
+  z-index: 0;
+  will-change: filter;
+}
+
+/* ── Centered wrapper ── */
+.login-wrapper {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+/* ── Card ── */
+.login-card {
+  background: rgba(14, 14, 22, 0.92);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 20px;
+  padding: 48px 44px;
+  width: 100%;
+  max-width: 480px;
+  text-align: center;
+  backdrop-filter: blur(6px);
+  animation: cardFadeIn 0.8s ease forwards;
+}
+
+@keyframes cardFadeIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Back link ── */
+.back-link {
+  display: inline-block;
+  font-size: 12px;
+  color: rgba(255,255,255,0.35);
+  text-decoration: none;
+  letter-spacing: 0.08em;
+  margin-bottom: 20px;
+  transition: color 0.2s ease;
+  text-align: left;
+  width: 100%;
+}
+
+.back-link:hover {
+  color: rgba(255,255,255,0.7);
+}
+
+/* ── Logo ── */
+.card-logo {
+  width: 64px;
+  height: auto;
+  margin: 0 auto 20px;
+  display: block;
+  filter: drop-shadow(0 0 12px rgba(139,0,0,0.5));
+}
+
+/* ── Title ── */
+.card-title {
+  font-family: 'Ultimatum', serif;
+  font-size: 38px;
+  font-weight: bold;
+  color: #fff;
+  letter-spacing: 0.05em;
+  margin-bottom: 6px;
+  text-shadow:
+    0 0 20px rgba(139,0,0,0.4),
+    0 4px 12px rgba(0,0,0,0.8);
+}
+
+.card-subtitle {
+  font-size: 13px;
+  color: rgba(255,255,255,0.38);
+  letter-spacing: 0.08em;
+  margin-bottom: 28px;
+}
+
+/* ── Error message ── */
+.success-msg {
+  background: rgba(45, 122, 34, 0.2);
+  border: 1px solid rgba(45, 122, 34, 0.5);
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 13px;
+  color: #7ddb6a;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.error-msg {
+  background: rgba(139, 0, 0, 0.2);
+  border: 1px solid rgba(139, 0, 0, 0.5);
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 13px;
+  color: #ff6b6b;
+  margin-bottom: 20px;
+  text-align: left;
+  animation: shakeError 0.4s ease;
+}
+
+@keyframes shakeError {
+  0%, 100% { transform: translateX(0); }
+  20%       { transform: translateX(-8px); }
+  40%       { transform: translateX(8px); }
+  60%       { transform: translateX(-5px); }
+  80%       { transform: translateX(5px); }
+}
+
+/* ── Form ── */
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  text-align: left;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.45);
+}
+
+.form-group input {
+  width: 100%;
+  padding: 13px 16px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 10px;
+  font-family: 'Roboto', sans-serif;
+  font-size: 14px;
+  color: #fff;
+  outline: none;
+  transition: border-color 0.25s ease, background 0.25s ease;
+}
+
+.form-group input::placeholder {
+  color: rgba(255,255,255,0.2);
+}
+
+.form-group input:focus {
+  border-color: var(--red);
+  background: rgba(139,0,0,0.08);
+}
+
+/* ── Password toggle ── */
+.password-wrap {
+  position: relative;
+}
+
+.password-wrap input {
+  padding-right: 48px;
+}
+
+.toggle-pw {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  opacity: 0.4;
+  transition: opacity 0.2s ease;
+}
+
+.toggle-pw:hover {
+  opacity: 0.8;
+}
+
+/* ── Submit button ── */
+.btn-submit {
+  width: 100%;
+  padding: 15px;
+  background: var(--red);
+  border: none;
+  border-radius: 10px;
+  font-family: 'Ultimatum', serif;
+  font-size: 16px;
+  letter-spacing: 0.12em;
+  color: #fff;
+  cursor: pointer;
+  margin-top: 6px;
+  transition: background 0.25s ease, transform 0.15s ease;
+}
+
+.btn-submit:hover {
+  background: var(--red-hover);
+  transform: translateY(-2px);
+}
+
+/* ── Divider ── */
+.card-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.card-divider::before,
+.card-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(255,255,255,0.07);
+}
+
+.card-divider span {
+  font-size: 11px;
+  color: rgba(255,255,255,0.22);
+  letter-spacing: 0.1em;
+}
+
+/* ── Register button ── */
+.btn-register {
+  display: block;
+  width: 100%;
+  padding: 15px;
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.13);
+  border-radius: 10px;
+  font-family: 'Roboto', sans-serif;
+  font-size: 14px;
+  color: rgba(255,255,255,0.6);
+  cursor: pointer;
+  text-decoration: none;
+  text-align: center;
+  transition: border-color 0.25s ease, color 0.25s ease, transform 0.15s ease;
+}
+
+.btn-register:hover {
+  border-color: rgba(255,255,255,0.35);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+/* ── Page transition ── */
+.transition-overlay {
+  position: fixed;
+  inset: 0;
+  background: #0a0a0a;
+  z-index: 999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+}
+
+.transition-overlay.active {
+  opacity: 1;
+  pointer-events: all;
+}
